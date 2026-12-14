@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AutoCRM – Chatbot</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" />
+  <link rel="stylesheet" href="/static/assets/styles.css" />
+</head>
+<body>
+
+  <!-- ==================== NAVBAR ==================== -->
+  <nav class="navbar navbar-expand-md">
+    <div class="container">
+      <a class="navbar-brand" href="/">
+        <span class="brand-icon">🚗</span> AutoCRM
+      </a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navMenu">
+        <ul class="navbar-nav ms-auto gap-1">
+          <li class="nav-item"><a class="nav-link" href="/">Home</a></li>
+          <li class="nav-item"><a class="nav-link" href="/enquiry">Enquiry</a></li>
+          <li class="nav-item"><a class="nav-link" href="/customers">Customers</a></li>
+          <li class="nav-item"><a class="nav-link" href="/testdrive">Test Drive</a></li>
+          <li class="nav-item"><a class="nav-link" href="/feedback">Feedback</a></li>
+          <li class="nav-item"><a class="nav-link" href="/chatbot">Chatbot</a></li>
+
+          {% if session.get("user_id") %}
+            {% if session.get("role") == "admin" %}
+              <li class="nav-item"><a class="nav-link" href="/dashboard/admin">Admin Dashboard</a></li>
+            {% else %}
+              <li class="nav-item"><a class="nav-link" href="/dashboard/customer">My Dashboard</a></li>
+            {% endif %}
+            <li class="nav-item"><a class="nav-link" href="/logout">Logout</a></li>
+          {% else %}
+            <li class="nav-item"><a class="nav-link" href="/login">Login</a></li>
+          {% endif %}
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <main>
+    <!-- ==================== PAGE HEADER ==================== -->
+    <div class="page-hero">
+      <div class="container">
+        <div class="d-flex align-items-center gap-3">
+          <div class="hero-icon">💬</div>
+          <div>
+            <h1>Chatbot</h1>
+            <p>Get instant answers about our vehicles, offers, and dealership services.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="container py-5">
+      <div class="row justify-content-center">
+        <div class="col-md-8 col-lg-7">
+
+          <div class="chat-wrapper">
+
+            <!-- Chat header -->
+            <div class="chat-header">
+              <div class="bot-avatar">🤖</div>
+              <div>
+                <div class="bot-name">AutoBot</div>
+                <div class="bot-status">
+                  <span class="dot-online"></span> Online
+                </div>
+              </div>
+            </div>
+
+            <!-- Messages window -->
+            <div class="chat-window" id="chat-window">
+              <!-- Messages appended by chatbot.js -->
+            </div>
+
+            <!-- Quick suggestion chips -->
+            <div class="chat-suggestions">
+              <span class="suggestion-chip">Tell me about your models</span>
+              <span class="suggestion-chip">Book a test drive</span>
+              <span class="suggestion-chip">Current offers</span>
+              <span class="suggestion-chip">Showroom timing</span>
+              <span class="suggestion-chip">Contact details</span>
+              <span class="suggestion-chip">Price list</span>
+            </div>
+
+            <!-- Input row -->
+            <div class="chat-input-row">
+              <input type="text" id="chat-input" class="form-control"
+                placeholder="Type a message..." autocomplete="off" />
+              <button id="send-btn" class="btn btn-primary px-3">&#10148;</button>
+            </div>
+          </div>
+
+          <p class="text-muted text-center small mt-3">
+            AutoBot responds to questions about models, test drives, offers, timing, pricing &amp; contact info.
+          </p>
+
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- ==================== FOOTER ==================== -->
+  <footer>
+    <div class="container">
+      <div class="d-flex flex-column flex-md-row align-items-center justify-content-between gap-3">
+        <div class="brand"><span class="brand-dot">🚗</span> AutoCRM</div>
+        <p class="mb-0 text-center small">Car Dealership CRM System</p>
+        <p class="mb-0 small">&copy; <span id="year"></span> AutoCRM. All rights reserved.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="/static/assets/app.js"></script>
+  <script src="/static/assets/chatbot.js"></script>
+  <script>document.getElementById('year').textContent = new Date().getFullYear();</script>
+</body>
+</html>

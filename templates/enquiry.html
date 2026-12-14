@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AutoCRM – Customer Enquiry</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" />
+  <link rel="stylesheet" href="/static/assets/styles.css" />
+</head>
+<body>
+
+  <!-- ==================== NAVBAR ==================== -->
+  <nav class="navbar navbar-expand-md">
+    <div class="container">
+      <a class="navbar-brand" href="/">
+        <span class="brand-icon">🚗</span> AutoCRM
+      </a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navMenu">
+        <ul class="navbar-nav ms-auto gap-1">
+          <li class="nav-item"><a class="nav-link" href="/">Home</a></li>
+          <li class="nav-item"><a class="nav-link" href="/enquiry">Enquiry</a></li>
+          <li class="nav-item"><a class="nav-link" href="/customers">Customers</a></li>
+          <li class="nav-item"><a class="nav-link" href="/testdrive">Test Drive</a></li>
+          <li class="nav-item"><a class="nav-link" href="/feedback">Feedback</a></li>
+          <li class="nav-item"><a class="nav-link" href="/chatbot">Chatbot</a></li>
+
+          {% if session.get("user_id") %}
+            {% if session.get("role") == "admin" %}
+              <li class="nav-item"><a class="nav-link" href="/dashboard/admin">Admin Dashboard</a></li>
+            {% else %}
+              <li class="nav-item"><a class="nav-link" href="/dashboard/customer">My Dashboard</a></li>
+            {% endif %}
+            <li class="nav-item"><a class="nav-link" href="/logout">Logout</a></li>
+          {% else %}
+            <li class="nav-item"><a class="nav-link" href="/login">Login</a></li>
+          {% endif %}
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <main>
+    <!-- ==================== PAGE HEADER ==================== -->
+    <div class="page-hero">
+      <div class="container">
+        <div class="d-flex align-items-center gap-3">
+          <div class="hero-icon">📋</div>
+          <div>
+            <h1>Customer Enquiry</h1>
+            <p>Capture a new lead by filling in the customer's details and vehicle interest.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="container py-5">
+      <div class="row justify-content-center">
+        <div class="col-md-7 col-lg-6">
+
+          <!-- Success Alert (hidden by default) -->
+          <div id="enquiry-alert" class="alert-success-custom mb-4" style="display:none;">
+            <span class="alert-icon">✅</span>
+            <div>
+              <strong>Enquiry captured!</strong>
+              <span>The customer's enquiry has been recorded successfully.</span>
+            </div>
+          </div>
+
+          <div class="form-card">
+            <h2>New Enquiry Form</h2>
+            <p class="sub">All fields marked with * are required.</p>
+
+            <!--
+              Flask integration tip:
+              Change action="/submit-enquiry" method="POST" and remove the JS handler,
+              OR keep the JS fetch() approach in app.js (see the comment there).
+            -->
+            <form id="enquiry-form" novalidate>
+              <div class="mb-3">
+                <label class="form-label" for="name">Full Name *</label>
+                <input type="text" id="name" name="name" class="form-control"
+                  placeholder="e.g. Rahul Sharma" required />
+                <div class="invalid-feedback">Name is required.</div>
+              </div>
+
+              <div class="mb-3">
+                <label class="form-label" for="phone">Phone Number *</label>
+                <input type="tel" id="phone" name="phone" class="form-control"
+                  placeholder="e.g. +91 98765 43210" required />
+                <div class="invalid-feedback">Phone number is required.</div>
+              </div>
+
+              <div class="mb-3">
+                <label class="form-label" for="email">Email Address</label>
+                <input type="email" id="email" name="email" class="form-control"
+                  placeholder="e.g. rahul@example.com" />
+              </div>
+
+              <div class="mb-3">
+                <label class="form-label" for="car_model_interest">Car Model Interest *</label>
+                <select id="car_model_interest" name="car_model_interest" class="form-select" required>
+                  <option value="">Select a car model</option>
+                  <option value="SUV Z">SUV Z</option>
+                  <option value="Sedan X">Sedan X</option>
+                  <option value="Hatchback A">Hatchback A</option>
+                  <option value="Other">Other</option>
+                </select>
+                <div class="invalid-feedback">Please select a car model.</div>
+              </div>
+
+              <div class="mb-4">
+                <label class="form-label" for="budget">Budget (₹ INR)</label>
+                <input type="number" id="budget" name="budget" class="form-control"
+                  placeholder="e.g. 1500000" min="0" />
+              </div>
+
+              <button type="submit" class="btn btn-primary w-100">Submit Enquiry</button>
+            </form>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- ==================== FOOTER ==================== -->
+  <footer>
+    <div class="container">
+      <div class="d-flex flex-column flex-md-row align-items-center justify-content-between gap-3">
+        <div class="brand"><span class="brand-dot">🚗</span> AutoCRM</div>
+        <p class="mb-0 text-center small">Car Dealership CRM System</p>
+        <p class="mb-0 small">&copy; <span id="year"></span> AutoCRM. All rights reserved.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="/static/assets/app.js"></script>
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+    handleFormSubmit('enquiry-form', 'enquiry-alert');
+
+    // Bootstrap validation styling
+    document.getElementById('enquiry-form').addEventListener('submit', function () {
+      this.classList.add('was-validated');
+    });
+  </script>
+</body>
+</html>

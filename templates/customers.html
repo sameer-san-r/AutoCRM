@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AutoCRM – Customers</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" />
+  <link rel="stylesheet" href="/static/assets/styles.css" />
+</head>
+<body>
+
+  <!-- ==================== NAVBAR ==================== -->
+  <nav class="navbar navbar-expand-md">
+    <div class="container">
+      <a class="navbar-brand" href="/">
+        <span class="brand-icon">🚗</span> AutoCRM
+      </a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navMenu">
+        <ul class="navbar-nav ms-auto gap-1">
+          <li class="nav-item"><a class="nav-link" href="/">Home</a></li>
+          <li class="nav-item"><a class="nav-link" href="/enquiry">Enquiry</a></li>
+          <li class="nav-item"><a class="nav-link" href="/customers">Customers</a></li>
+          <li class="nav-item"><a class="nav-link" href="/testdrive">Test Drive</a></li>
+          <li class="nav-item"><a class="nav-link" href="/feedback">Feedback</a></li>
+          <li class="nav-item"><a class="nav-link" href="/chatbot">Chatbot</a></li>
+
+          {% if session.get("user_id") %}
+            {% if session.get("role") == "admin" %}
+              <li class="nav-item"><a class="nav-link" href="/dashboard/admin">Admin Dashboard</a></li>
+            {% else %}
+              <li class="nav-item"><a class="nav-link" href="/dashboard/customer">My Dashboard</a></li>
+            {% endif %}
+            <li class="nav-item"><a class="nav-link" href="/logout">Logout</a></li>
+          {% else %}
+            <li class="nav-item"><a class="nav-link" href="/login">Login</a></li>
+          {% endif %}
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <main>
+    <!-- ==================== PAGE HEADER ==================== -->
+    <div class="page-hero">
+      <div class="container">
+        <div class="d-flex align-items-center gap-3">
+          <div class="hero-icon">👥</div>
+          <div>
+            <h1>Customers</h1>
+            <p>Browse and search your customer database. Load sample data to see a demo.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="container py-5">
+
+      <!-- Search + Load button -->
+      <div class="d-flex flex-column flex-sm-row gap-3 mb-4">
+        <input type="search" id="search-input" class="form-control"
+          placeholder="🔍  Search by name, phone, or email..." />
+        <button class="btn btn-outline-secondary flex-shrink-0" onclick="loadSampleData()">
+          ＋ Load Sample Data
+        </button>
+      </div>
+
+      <!-- Count label -->
+      <p id="customer-count" class="text-muted small mb-2" style="display:none;"></p>
+
+      <!-- Empty state -->
+      <div id="empty-state" class="empty-state">
+        <div class="empty-icon">👥</div>
+        <p class="fw-semibold mb-1">No customers yet</p>
+        <p class="small">Click "Load Sample Data" to see example records, or connect your Flask backend to load real data.</p>
+      </div>
+
+      <!-- Table -->
+      <div id="table-wrap" style="display:none;">
+        <div class="table-card">
+          <div class="table-responsive">
+            <table class="table mb-0" id="customer-table">
+              <thead>
+                <tr>
+                  <th>ID</th>
+                  <th>Name</th>
+                  <th>Phone</th>
+                  <th>Email</th>
+                  <th>Car Model</th>
+                  <th>Budget</th>
+                  <th>Status</th>
+                  <th>Created</th>
+                </tr>
+              </thead>
+              <tbody id="customer-tbody">
+                <!-- Rows populated by JS / Flask -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!--
+        Flask integration tip:
+        Fetch from your API and populate the table like this:
+
+        fetch('/api/customers')
+          .then(r => r.json())
+          .then(data => {
+            const tbody = document.getElementById('customer-tbody');
+            data.forEach(c => {
+              tbody.insertAdjacentHTML('beforeend', `
+                <tr>
+                  <td><code>${c.customer_id}</code></td>
+                  <td><strong>${c.name}</strong></td>
+                  <td>${c.phone}</td>
+                  <td>${c.email}</td>
+                  <td>${c.car_model_interest}</td>
+                  <td>${c.budget}</td>
+                  <td><span class="badge-status badge-${c.lead_status.toLowerCase()}">${c.lead_status}</span></td>
+                  <td>${c.created_at}</td>
+                </tr>
+              `);
+            });
+          });
+      -->
+
+    </div>
+  </main>
+
+  <!-- ==================== FOOTER ==================== -->
+  <footer>
+    <div class="container">
+      <div class="d-flex flex-column flex-md-row align-items-center justify-content-between gap-3">
+        <div class="brand"><span class="brand-dot">🚗</span> AutoCRM</div>
+        <p class="mb-0 text-center small">Car Dealership CRM System</p>
+        <p class="mb-0 small">&copy; <span id="year"></span> AutoCRM. All rights reserved.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="/static/assets/app.js"></script>
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // Show count label when table is visible
+    const origLoad = loadSampleData;
+    window.loadSampleData = function () {
+      origLoad();
+      document.getElementById('customer-count').style.display = 'block';
+    };
+  </script>
+</body>
+</html>

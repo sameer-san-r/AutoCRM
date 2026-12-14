@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AutoCRM – Customer Dashboard</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" />
+  <link rel="stylesheet" href="/static/assets/styles.css" />
+</head>
+<body>
+
+  <nav class="navbar navbar-expand-md">
+    <div class="container">
+      <a class="navbar-brand" href="/"><span class="brand-icon">🚗</span> AutoCRM</a>
+      <div class="collapse navbar-collapse show">
+        <ul class="navbar-nav ms-auto gap-1">
+          <li class="nav-item"><a class="nav-link" href="/">Home</a></li>
+          <li class="nav-item"><a class="nav-link" href="/dashboard/customer">My Dashboard</a></li>
+          <li class="nav-item"><a class="nav-link" href="/logout">Logout</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <main>
+    <div class="page-hero">
+      <div class="container">
+        <div class="d-flex align-items-center gap-3">
+          <div class="hero-icon">👤</div>
+          <div>
+            <h1>Customer Dashboard</h1>
+            <p>Welcome, {{ customer.name if customer else "customer" }}.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="container py-5">
+
+      <div class="form-card mb-4">
+        <h2>my profile</h2>
+        {% if customer %}
+          <p class="sub mb-1"><strong>customer id:</strong> {{ customer.customer_id }}</p>
+          <p class="sub mb-1"><strong>phone:</strong> {{ customer.phone }}</p>
+          <p class="sub mb-1"><strong>email:</strong> {{ customer.email or "-" }}</p>
+          <p class="sub mb-0"><strong>lead status:</strong> {{ customer.lead_status }}</p>
+        {% else %}
+          <p class="sub">profile not found.</p>
+        {% endif %}
+      </div>
+
+      <div class="table-card mb-4">
+        <div class="table-responsive">
+          <table class="table mb-0">
+            <thead>
+              <tr><th colspan="4">test drives</th></tr>
+              <tr>
+                <th>id</th><th>scheduled at</th><th>status</th><th>created</th>
+              </tr>
+            </thead>
+            <tbody>
+              {% if testdrives %}
+                {% for t in testdrives %}
+                <tr>
+                  <td>{{ t.testdrive_id }}</td>
+                  <td>{{ t.scheduled_at }}</td>
+                  <td>{{ t.status }}</td>
+                  <td>{{ t.created_at }}</td>
+                </tr>
+                {% endfor %}
+              {% else %}
+                <tr><td colspan="4" class="text-muted">no test drives yet</td></tr>
+              {% endif %}
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="table-card">
+        <div class="table-responsive">
+          <table class="table mb-0">
+            <thead>
+              <tr><th colspan="4">feedback</th></tr>
+              <tr>
+                <th>id</th><th>rating</th><th>comments</th><th>created</th>
+              </tr>
+            </thead>
+            <tbody>
+              {% if feedbacks %}
+                {% for f in feedbacks %}
+                <tr>
+                  <td>{{ f.feedback_id }}</td>
+                  <td>{{ f.rating }}</td>
+                  <td>{{ f.comments or "-" }}</td>
+                  <td>{{ f.created_at }}</td>
+                </tr>
+                {% endfor %}
+              {% else %}
+                <tr><td colspan="4" class="text-muted">no feedback yet</td></tr>
+              {% endif %}
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+    </div>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
